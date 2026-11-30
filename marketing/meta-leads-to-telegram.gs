@@ -1,47 +1,68 @@
 // Apps Script для Google Таблиці, куди Meta пише заявки з лід-форм.
-// Щохвилини бере нові рядки й шле їх на сайт → сайт пересилає в Telegram-чат лідів.
+// Щохвилини шукає рядки, яких ще не відправляли (за колонкою id), і шле їх на сайт →
+// сайт пересилає в Telegram-чат лідів. Видалення чи сортування рядків нічого не ламає.
 // Встановлення: Розширення → Apps Script → вставити цей код → запустити setup() один раз.
 
 const ENDPOINT = 'https://www.nolimitgoods.com/api/meta-lead';
+const MAX_REMEMBERED = 2000;
 
 function setup() {
   ScriptApp.getProjectTriggers().forEach((t) => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('sendNewLeads').timeBased().everyMinutes(1).create();
   // Уже наявні рядки не шлемо — тільки нові після встановлення
-  const props = PropertiesService.getScriptProperties();
+  const ids = [];
   SpreadsheetApp.getActiveSpreadsheet().getSheets().forEach((sh) => {
-    props.setProperty('last_' + sh.getSheetId(), String(sh.getLastRow()));
+    readLeads(sh).forEach((l) => ids.push(l.key));
   });
+  saveSent(ids);
+}
+
+function readLeads(sh) {
+  const lastRow = sh.getLastRow();
+  const width = sh.getLastColumn();
+  if (lastRow < 2 || width < 1) return [];
+  const values = sh.getRange(1, 1, lastRow, width).getValues();
+  const headers = values[0].map(String);
+  const idCol = headers.indexOf('id');
+  return values.slice(1).map((r, i) => {
+    const o = {};
+    headers.forEach((h, j) => { if (h) o[h] = r[j] instanceof Date ? r[j].toISOString() : String(r[j]); });
+    const key = idCol >= 0 && r[idCol] ? String(r[idCol]) : sh.getSheetId() + ':' + JSON.stringify(r);
+    return { key: key, data: o, empty: r.every((c) => c === '' || c === null) };
+  }).filter((l) => !l.empty);
+}
+
+function loadSent() {
+  const raw = PropertiesService.getScriptProperties().getProperty('sent_ids');
+  return raw ? JSON.parse(raw) : [];
+}
+
+function saveSent(ids) {
+  PropertiesService.getScriptProperties().setProperty('sent_ids', JSON.stringify(ids.slice(-MAX_REMEMBERED)));
 }
 
 function sendNewLeads() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return;
   try {
-    const props = PropertiesService.getScriptProperties();
+    const sent = loadSent();
+    const seen = new Set(sent);
+    const fresh = [];
     SpreadsheetApp.getActiveSpreadsheet().getSheets().forEach((sh) => {
-      const key = 'last_' + sh.getSheetId();
-      const last = Number(props.getProperty(key) || 1);
-      const lastRow = sh.getLastRow();
-      if (lastRow <= last) return;
-
-      const width = sh.getLastColumn();
-      const headers = sh.getRange(1, 1, 1, width).getValues()[0].map(String);
-      const rows = sh.getRange(last + 1, 1, lastRow - last, width).getValues();
-      const leads = rows.map((r) => {
-        const o = {};
-        headers.forEach((h, i) => { if (h) o[h] = r[i] instanceof Date ? r[i].toISOString() : String(r[i]); });
-        return o;
-      });
-
-      const res = UrlFetchApp.fetch(ENDPOINT, {
-        method: 'post',
-        contentType: 'application/json',
-        payload: JSON.stringify({ leads: leads }),
-        muteHttpExceptions: true,
-      });
-      if (res.getResponseCode() === 200) props.setProperty(key, String(lastRow));
+      readLeads(sh).forEach((l) => { if (!seen.has(l.key)) fresh.push(l); });
     });
+    if (!fresh.length) return;
+
+    const res = UrlFetchApp.fetch(ENDPOINT, {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify({ leads: fresh.slice(0, 20).map((l) => l.data) }),
+      muteHttpExceptions: true,
+    });
+    if (res.getResponseCode() === 200) {
+      fresh.slice(0, 20).forEach((l) => sent.push(l.key));
+      saveSent(sent);
+    }
   } finally {
     lock.releaseLock();
   }

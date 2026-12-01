@@ -131,6 +131,20 @@ export default function CatalogPage() {
           <div className="mt-6 grid grid-cols-2 lg:grid-cols-5 gap-3">
             {CATEGORIES.map((c) => {
               const on = cat === c.id;
+              // Pall — окремий розділ за напрямами (/pall), а не фільтр каталогу
+              if (c.id === 'industrial') {
+                return (
+                  <Link
+                    key={c.id}
+                    href="/pall"
+                    className="relative overflow-hidden text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-red-500 transition-colors"
+                  >
+                    <div className="text-base font-black text-slate-900">{isUk ? c.uk : c.en}</div>
+                    <div className="text-xs text-slate-500 mt-1 leading-snug">{isUk ? c.hintUk : c.hintEn}</div>
+                    <div className="text-xs font-bold text-red-600 mt-2">{countIn(c.id)} {isUk ? 'позицій' : 'items'} →</div>
+                  </Link>
+                );
+              }
               return (
                 <button
                   key={c.id}

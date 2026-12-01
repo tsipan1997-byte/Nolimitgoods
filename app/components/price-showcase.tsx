@@ -25,9 +25,9 @@ export default function PriceShowcase() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-5 sm:mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-600 mb-3">{isUk ? 'Приклади цін' : 'Price examples'}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-600 mb-3">{isUk ? 'Популярні запчастини' : 'Popular parts'}</p>
             <h2 className="text-2xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-              {isUk ? 'Скільки це коштує насправді' : 'What parts really cost'}
+              {isUk ? 'Запчастини, які замовляють найчастіше' : 'Most ordered parts'}
             </h2>
             <p className="mt-2 sm:mt-4 text-slate-500 text-sm sm:text-lg">
               {isUk

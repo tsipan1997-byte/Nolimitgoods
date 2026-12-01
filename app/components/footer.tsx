@@ -103,7 +103,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="/#prices" className="hover:text-white transition-colors">
-                  {isUk ? 'Приклади цін' : 'Price examples'}
+                  {isUk ? 'Популярні запчастини' : 'Popular parts'}
                 </a>
               </li>
               <li>

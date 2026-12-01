@@ -9,7 +9,6 @@ import CategoryTiles from './components/category-tiles';
 import AuctionsTeaser from './components/auctions-teaser';
 import SoldPricesStrip from './components/sold-prices-strip';
 import UpcomingAuctions from './components/upcoming-auctions';
-import InteractiveDiagram from './components/interactive-diagram';
 import QuoteCart from './components/quote-cart';
 import SocialSection from './components/social-section';
 import TrustSection from './components/trust-section';
@@ -19,6 +18,7 @@ import ContactSection from './components/contact-section';
 import Footer from './components/footer';
 import FloatingContact from './components/floating-contact';
 
+// Головна: запчастини → аукціони → про нас. Схема двигуна — окрема сторінка /skhema-dvyhuna.
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col selection:bg-red-500 selection:text-white">
@@ -26,34 +26,24 @@ export default function HomePage() {
 
       <HeroSection />
 
-      {/* Найближчі аукціони за датами + перехід до лотів з фото */}
-      <UpcomingAuctions />
-
-      {/* За скільки продали техніку на аукціоні + ціна під ключ — одразу під першим екраном */}
-      <SoldPricesStrip />
-
-      {/* Плитки категорій каталогу */}
+      {/* ЗАПЧАСТИНИ: категорії каталогу (Pall веде в розділ /pall) і популярні позиції з цінами */}
       <CategoryTiles />
-
-      {/* Аукціони спецтехніки Великої Британії */}
-      <AuctionsTeaser />
-
-      {/* Приклади реальних цін з живим курсом гривні */}
       <PriceShowcase />
 
-      {/* Форма запиту одразу під головним екраном: сюди ведуть усі кнопки «Зробити замовлення» */}
+      {/* АУКЦІОНИ: найближчі торги, як ми ставимо, за скільки продали */}
+      <UpcomingAuctions />
+      <AuctionsTeaser />
+      <SoldPricesStrip />
+
+      {/* ПРО НАС: як працюємо, реквізити, доставки, бренди */}
       <TrustSection />
-      <RFQSection />
-
-      {/* Інтерактивна схема двигуна з цінами */}
-      <InteractiveDiagram />
-
-      {/* Бренди: веде на сторінки марок з цінами (замість каталогу OEM-кодів без цін) */}
-      <BrandsStrip />
-
       <div id="deliveries">
         <DeliveriesSection />
       </div>
+      <BrandsStrip />
+
+      {/* Форма запиту: сюди ведуть усі кнопки «Отримати ціну» */}
+      <RFQSection />
 
       <SocialSection />
 

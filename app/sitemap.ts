@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/spectehnika`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     ...MACHINE_BRANDS.map((b) => ({ url: `${base}/spectehnika/${b.slug}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 })),
     ...MODEL_PAGES.map((m) => ({ url: `${base}/zapchastyny/${m.slug}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 })),
+    { url: `${base}/skhema-dvyhuna`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${base}/pall`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.9 },
     ...PALL_INDUSTRIES.map((i) => ({ url: `${base}/pall/${i.slug}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 })),
     ...PALL_INDUSTRIES.flatMap((i) => i.subs.map((s) => ({ url: `${base}/pall/${i.slug}/${s.slug}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 }))),

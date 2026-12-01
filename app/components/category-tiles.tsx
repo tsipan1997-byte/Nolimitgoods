@@ -31,7 +31,7 @@ export default function CategoryTiles() {
             return (
               <Link
                 key={c.id}
-                href={`/catalog?cat=${c.id}`}
+                href={c.id === 'industrial' ? '/pall' : `/catalog?cat=${c.id}`}
                 className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white hover:border-red-500/60 p-3 sm:p-5 transition-colors"
               >
                 <div className="flex items-start justify-between">

@@ -45,8 +45,8 @@ export default function Header() {
     { href: '/catalog?cat=cars', icon: Car, uk: 'Легкові авто', en: 'Cars' },
     { href: '/aukciony', icon: Gavel, uk: 'Аукціони', en: 'Auctions' },
     { href: '/rezultaty-aukcioniv', icon: TrendingUp, uk: 'Ціни продажу', en: 'Sold prices', hot: true },
-    { href: '/#diagram', icon: Wrench, uk: 'Схема двигуна', en: 'Engine diagram' },
-    { href: '/#prices', icon: Tag, uk: 'Приклади цін', en: 'Price examples' },
+    { href: '/skhema-dvyhuna', icon: Wrench, uk: 'Схема двигуна', en: 'Engine diagram' },
+    { href: '/pall', icon: Tag, uk: 'Фільтри Pall', en: 'Pall filters' },
   ];
 
   const scrollToCalculator = () => {

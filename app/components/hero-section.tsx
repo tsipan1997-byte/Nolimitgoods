@@ -97,18 +97,24 @@ export default function HeroSection() {
 
         {/* Фото справжньої відправки — тільки на великих екранах, щоб на телефоні форма була одразу */}
         <div className="relative hidden lg:block">
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-[0_30px_60px_-20px_rgba(15,23,42,0.35)] ring-1 ring-slate-200 bg-white">
+          <Link
+            href="/catalog"
+            aria-label={isUk ? 'Перейти до каталогу запчастин' : 'Go to the parts catalogue'}
+            className="group relative block aspect-[4/3] rounded-3xl overflow-hidden shadow-[0_30px_60px_-20px_rgba(15,23,42,0.35)] ring-1 ring-slate-200 hover:ring-red-400 bg-white transition-all"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/hero-collage.jpg" alt={isUk ? 'Запчастини NoLimitGoods' : 'NoLimitGoods parts'} className="w-full h-full object-cover" />
+            <img src="/images/hero-collage.jpg" alt={isUk ? 'Запчастини NoLimitGoods' : 'NoLimitGoods parts'} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-900/70 to-transparent" />
             <div className="absolute left-4 bottom-4 right-4 flex items-end justify-between text-white">
               <div>
                 <div className="text-xs uppercase tracking-wider text-white/80">{isUk ? 'Оригінал, аналог, б/у' : 'Genuine, aftermarket, used'}</div>
                 <div className="text-lg font-black">{isUk ? `${CATALOG_TOTAL_ROUNDED}+ позицій з цінами` : `${CATALOG_TOTAL_ROUNDED}+ priced parts`}</div>
               </div>
-              <div className="px-3 py-1.5 rounded-lg bg-white/15 backdrop-blur text-xs font-bold">£ + ₴</div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 group-hover:bg-red-500 text-xs font-bold">
+                {isUk ? 'До каталогу' : 'Catalogue'} <ArrowRight className="w-3.5 h-3.5" />
+              </div>
             </div>
-          </div>
+          </Link>
         </div>
       </div>
 

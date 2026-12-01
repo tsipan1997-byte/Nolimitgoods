@@ -2,7 +2,7 @@
 // Malcolm Harrison (Прис, Шропшир) і Morris Leslie (Еррол, Шотландія).
 // Зібрано 23.11.2026 з каталогів аукціонів: лише техніка з фото (без навісного, генераторів,
 // причепів, легковиків і фургонів). Каталоги ще поповнюються, номери лотів частково не присвоєні.
-// Wilsons Белфаст (8 грудня) і Портадаун (3 грудня): у каталогах поки немає техніки з фото.
+// Wilsons Белфаст (8 грудня) і Портадаун (3–4 грудня, перевірено 01.12: фургони й легкі комерційні): техніки з фото немає.
 // Malcolm Harrison, онлайн-торги 11 грудня: каталог ще не опубліковано.
 // Ставки тут не зберігаються.
 
@@ -41,6 +41,17 @@ export const DEC_UK_AUCTIONS: AuctionInfo[] = [
     totalLots: 23,
     unreserved: false,
     url: 'https://auction.morrisleslie.com/auction/216',
+  },
+  {
+    id: 'wilsons-glasgow-dec',
+    house: 'Wilsons Auctions',
+    name: 'Local Authority & Plant Machinery Auction',
+    place: 'Глазго, Шотландія',
+    dates: '10–11 грудня 2026',
+    format: 'Онлайн-торги з таймером',
+    totalLots: 7,
+    unreserved: false,
+    url: 'https://www.wilsonsauctions.com/auctions/local-authority-plant-machinery-auction-6561',
   },
 ];
 
@@ -86,6 +97,8 @@ const MH_HOST = 'https://auctions.malcolmharrison.co.uk';
 // path: 'каталог/лот'; img: шлях у /images/lot/ без суфікса розміру
 const MH: Raw[] = [
   // Ring 1: Plant & Agricultural (каталог 448)
+  { item: '93978', path: '448', cat: 'excavators', title: 'Екскаватор-навантажувач JCB 2CX Streetmaster', original: '2011 JCB 2CXSM 4WS Backhoe Loader', year: 2011, specs: '4WD, усі керовані колеса, ківш 6 футів 2-в-1', img: '6293/629313' },
+  { item: '92840', path: '449', cat: 'trucks', title: 'Вантажівка Scania R560 V8 6x2 під причіп', original: '2013 Scania V8 R560 6x2 Rear Lift / Steer Drawbar Wagon', year: 2013, specs: 'V8, підйомна керована задня вісь, кузов-фургон для причепа', img: '6200/620063' },
   { item: '81090', path: '448', cat: 'excavators', title: 'Бульдозер Komatsu D65PX-18', original: '2021 Komatsu D65PX-18 Dozer', year: 2021, hours: 7074, specs: 'болотний (PX), задня камера', img: '6104/610441' },
   { item: '92610', path: '448', cat: 'excavators', title: 'Фронтальний навантажувач Hitachi ZW220-7', original: '2022 Hitachi ZW220-7 Wheeled Loader', year: 2022, hours: 7494, specs: 'ківш 9 футів, автозмащення, кондиціонер, камера', img: '6162/616247' },
   { item: '93857', path: '448', cat: 'excavators', title: 'Гусеничний екскаватор New Holland E265C, 26 т', original: '2012 New Holland E265C Excavator', year: 2012, hours: 6489, specs: 'швидкозмінна каретка Geith, 4 доп. гідролінії, ківш, кондиціонер, камера', img: '6275/627536' },
@@ -106,14 +119,11 @@ const MH: Raw[] = [
   { item: '90064', path: '448', cat: 'agro', title: 'Трактор Massey Ferguson 135', original: 'Massey Ferguson 135 Tractor', year: null, hours: 1505, specs: 'класичний, задня навіска', img: '5964/596452' },
   // Ring 2: Truck & Trailer (каталог 449)
   { item: '90268', path: '449', cat: 'trucks', title: 'Тягач Volvo FH 540 6x2', original: '2023 Volvo FH540 6x2 Mini Midlift Tractor Unit', year: 2023, miles: 220510, specs: 'автомат, гідравліка для причепа, пробіг 220 510 км', img: '6269/626929' },
-  { item: '91534', path: '449', cat: 'trucks', title: 'Тягач DAF XF 480 6x2', original: '2020 DAF XF 480 Midlift Tractor Unit', year: 2020, miles: 482619, specs: 'автомат, спальник на 2 місця, пробіг 482 619 км', img: '6108/610804' },
-  { item: '86163', path: '449', cat: 'trucks', title: 'Тягач Scania R580 V8 6x2', original: '2016 Scania R580 V8 6x2 Mini Midlift Tractor Unit', year: 2016, miles: 695938, specs: 'Opticruise, пробіг 695 938 км', img: '5714/571459' },
   { item: '93909', path: '449', cat: 'trucks', title: 'Гаковий мультиліфт Scania P410 8x4', original: '2018 Scania P410 8x4 Hook Loader', year: 2018, miles: 406843, specs: 'обладнання Boughton, пробіг 406 843 км', img: '6284/628421' },
   { item: '93910', path: '449', cat: 'trucks', title: 'Гаковий мультиліфт Scania P410 8x4', original: '2018 Scania P410 8x4 Hook Loader', year: 2018, miles: 425696, specs: 'обладнання Boughton, пробіг 425 696 км', img: '6284/628451' },
   { item: '92649', path: '449', cat: 'trucks', title: 'Гаковий мультиліфт Renault Premium 8x4', original: '2012 Renault Premium L 24WPA8 8x4 Rear Lift Hook Loader', year: 2012, miles: 395494, specs: 'Hiab Multilift XR26S, автомат, пробіг 395 494 км', img: '6174/617466' },
   { item: '93027', path: '449', cat: 'trucks', title: 'Рефрижератор DAF CF 330 6x4', original: '2017 DAF CF 330 6x4 Fridge Body Rigid', year: 2017, miles: 618504, specs: 'холодильна установка Carrier, гідроборт, пробіг 618 504 км', img: '6210/621050' },
   { item: '92830', path: '449', cat: 'trucks', title: 'Бортова вантажівка Mercedes-Benz Econic 2629 6x2', original: '2012 Mercedes Econic 2629 6x2 Mid Steer Dropside Rigid', year: 2012, miles: 138713, specs: 'гідроборт, пробіг 138 713 км', img: '6199/619975' },
-  { item: '85782', path: '449', cat: 'trucks', title: 'Скіповоз Volvo FL250 з телескопічними стрілами', original: '2018 Volvo FL250 4x2 Telescopic Skip Loader', year: 2018, miles: 184927, specs: 'Multilift, пробіг 184 927 км, сервісна історія Volvo', img: '5671/567191' },
   { item: '90186', path: '449', cat: 'trucks', title: 'Скіповоз Mercedes-Benz Atego 1223 з телескопічними стрілами', original: '2020 Mercedes Atego 1223 4x2 Telescopic Skip Loader', year: 2020, miles: 336260, specs: 'обладнання VDL 2018, пробіг 336 260 км', img: '5957/595787' },
   { item: '87588', path: '449', cat: 'trucks', title: 'Скіповоз DAF LF 250 з телескопічними стрілами', original: '2016 DAF LF 250 4x2 Telescopic Skip Loader', year: 2016, miles: 537769, specs: 'обладнання VDL, пробіг 537 769 км', img: '5840/584035' },
   { item: '93056', path: '449', cat: 'trucks', title: 'Скіповоз DAF LF 45.160 з телескопічними стрілами', original: '2012 DAF LF 45.160 4x2 Telescopic Skip Loader', year: 2012, miles: 787826, specs: 'механіка, пробіг 787 826 км', img: '6224/622438' },
@@ -123,7 +133,6 @@ const MH: Raw[] = [
   { item: '88245', path: '449', cat: 'trucks', title: 'Бортова вантажівка MAN TGL 10.180, 7,5 т', original: '2018 MAN TGA 10.180 7.5 ton 7m 4x2 Flat Rigid', year: 2018, miles: 842107, specs: 'платформа 7 м, автомат, пробіг 842 107 км', img: '5852/585234' },
   { item: '88249', path: '449', cat: 'trucks', title: 'Бортова вантажівка MAN TGL 10.180, 7,5 т', original: '2018 MAN TGA 10.180 7.5 ton 7m 4x2 Flat Rigid', year: 2018, miles: 740918, specs: 'платформа 7 м, автомат, пробіг 740 918 км', img: '5843/584345' },
   { item: '88374', path: '449', cat: 'trucks', title: 'Бортова вантажівка Renault D Wide', original: '2015 Renault D Wide 4x2 Flat Bed Rigid', year: 2015, miles: 296013, specs: 'платформа, автомат, пробіг 296 013 км', img: '5838/583808' },
-  { item: '92017', path: '449', cat: 'trucks', title: 'Самоскид Iveco Eurocargo 75E', original: '2013 Iveco 75E 4x2 Dropside Tipper', year: 2013, miles: null, specs: 'бортовий самоскид, автомат, фаркоп', img: '6124/612485' },
   { item: '93948', path: '449', cat: 'trucks', title: 'Міні-мультиліфт Ford Transit', original: '2016 Ford Transit 4x2 Mini Hook Loader', year: 2016, miles: km(111582), specs: 'гаковий підйомник MHF, пробіг 111 582 милі', img: '6290/629022' },
   { item: '91885', path: '449', cat: 'trucks', title: 'Евакуатор техніки DAF LF45 150 з бобровим хвостом', original: '2003 DAF LF45 150 4x2 Beavertail Rigid', year: 2003, miles: 408186, specs: 'алюмінієві трапи, лебідка, пробіг 408 186 км', img: '6117/611728' },
   { item: '92020', path: '449', cat: 'trucks', title: 'Евакуатор Renault Midlum з платформою', original: '2006 Renault 42AEA10 4x2 Flat Bed Rigid', year: 2006, miles: 188005, specs: 'лебідка, трапи, пробіг 188 005 км', img: '6125/612547' },
@@ -195,4 +204,15 @@ export const DEC_UK_LOTS: AuctionLot[] = [
     img: `${ML_IMG}${r.img}---1024-768-crop.jpg`,
     url: `https://auction.morrisleslie.com/vehicle/${r.item}`,
   })),
+  // Wilsons Глазго, 10–11 грудня (додано 01.12.2026): техніка міських рад; з техніки під Україну — лише самоскид
+  {
+    ...base({ item: '564192', cat: 'trucks', title: 'Самоскид Iveco Eurocargo 120E25', original: '2015 Iveco Eurocargo 120e25d S-A Tipper', year: 2015, specs: 'від місцевої ради, 4x2', img: '' }),
+    auction: 'wilsons-glasgow-dec',
+    lot: '',
+    location: 'Глазго, Шотландія',
+    endsAt: Date.UTC(2026, 11, 11, 12, 0),
+    live: false,
+    img: `${W_IMG}1792655677%2Fimage.jpg_3910898/1000x800.jpeg`,
+    url: 'https://www.wilsonsauctions.com/auctions/local-authority-plant-machinery-auction-6561/lots/564192',
+  },
 ];

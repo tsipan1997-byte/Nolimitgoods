@@ -4,6 +4,7 @@ import { CHEFFINS_LOTS } from './auction-cheffins';
 import { BRIGHTWELLS_LOTS } from './auction-brightwells';
 import { EA_DROMORE_AUCTION, EA_DROMORE_LOTS } from './auction-ea-dromore';
 import { DEC_UK_AUCTIONS, DEC_UK_LOTS } from './auction-dec-uk';
+import { EA_MOUNTRATH_AUCTION, EA_MOUNTRATH_LOTS } from './auction-ea-mountrath';
 import { EUROPE_LOTS, EUROPE_AUCTIONS } from './auction-europe';
 import { ZARAGOZA_LOTS, ZARAGOZA_AUCTION } from './auction-zaragoza';
 
@@ -126,7 +127,7 @@ export const AUCTIONS: AuctionInfo[] = [
   "place": "Саттон біля Ілі, Кембриджшир, Англія",
   "dates": "7–8 грудня 2026",
   "format": "Живі торги + онлайн-ставки",
-  "totalLots": 649,
+  "totalLots": 856,
   "unreserved": false,
   "url": "https://www.cheffins.co.uk/machinery-vintage-auctions.htm"
  },
@@ -148,12 +149,34 @@ export const AUCTIONS: AuctionInfo[] = [
   "place": "Медлі, Герефордшир, Англія",
   "dates": "10–11 грудня 2026",
   "format": "Онлайн-торги з таймером",
-  "totalLots": 426,
+  "totalLots": 495,
   "unreserved": false,
   "url": "https://www.brightwells.com/department/plant-machinery/sale/6093"
+ },
+ {
+  "id": "bw-cv-dec3",
+  "house": "Brightwells",
+  "name": "Commercial Vehicles",
+  "place": "Медлі, Герефордшир, Англія",
+  "dates": "3 грудня 2026",
+  "format": "Онлайн-торги з таймером",
+  "totalLots": 110,
+  "unreserved": false,
+  "url": "https://www.brightwells.com/department/commercial-vehicles/sale/6076"
+ },
+ {
+  "id": "bw-cv-dec10",
+  "house": "Brightwells",
+  "name": "Commercial Vehicles & HGVs",
+  "place": "Медлі, Герефордшир, Англія",
+  "dates": "10 грудня 2026",
+  "format": "Онлайн-торги з таймером",
+  "totalLots": 41,
+  "unreserved": false,
+  "url": "https://www.brightwells.com/department/commercial-vehicles/sale/6081"
  }
 ];
-AUCTIONS.push(EA_DROMORE_AUCTION, ...DEC_UK_AUCTIONS);
+AUCTIONS.push(EA_DROMORE_AUCTION, EA_MOUNTRATH_AUCTION, ...DEC_UK_AUCTIONS);
 
 // Європейські аукціони (окремий файл). Додаємо push-ем, щоб масив вище лишався чистим JSON для scripts/auto-bids.
 AUCTIONS.push(...EUROPE_AUCTIONS, ZARAGOZA_AUCTION);
@@ -238,14 +261,24 @@ const CALENDAR_ALL: CalendarItem[] = [
   "onSite": false
  },
  {
-  "date": "3 груд.",
-  "until": "2026-12-03",
+  "date": "3–4 груд.",
+  "until": "2026-12-04",
   "house": "Wilsons Auctions",
-  "title": "Техніка і комерційний транспорт",
+  "title": "Фургони і комерційний транспорт",
   "place": "Портадаун, Північна Ірландія",
   "lots": "",
   "onSite": false,
   "auction": "wilsons-portadown-dec"
+ },
+ {
+  "date": "3 груд.",
+  "until": "2026-12-03",
+  "house": "Brightwells",
+  "title": "Пікапи і комерційний транспорт",
+  "place": "Медлі, Англія",
+  "lots": "110 лотів",
+  "onSite": true,
+  "auction": "bw-cv-dec3"
  },
  {
   "date": "3 груд.",
@@ -266,12 +299,22 @@ const CALENDAR_ALL: CalendarItem[] = [
   "onSite": false
  },
  {
+  "date": "5 і 7 груд.",
+  "until": "2026-12-07",
+  "house": "Euro Auctions",
+  "title": "Техніка, екскаватори, телескопи",
+  "place": "Маунтрат, Ірландія",
+  "lots": "779 лотів",
+  "onSite": true,
+  "auction": "ea-mountrath-dec"
+ },
+ {
   "date": "7–8 груд.",
   "until": "2026-12-08",
   "house": "Cheffins",
   "title": "Щомісячний аукціон: трактори, телескопи, будівельна техніка",
   "place": "Кембридж, Англія",
-  "lots": "",
+  "lots": "856 лотів",
   "onSite": true,
   "auction": "ch-cms-dec"
  },
@@ -315,14 +358,43 @@ const CALENDAR_ALL: CalendarItem[] = [
   "auction": "wilsons-newcastle-dec"
  },
  {
+  "date": "9–10 груд.",
+  "until": "2026-12-10",
+  "house": "Wilsons Auctions",
+  "title": "Обладнання прокатної компанії",
+  "place": "Глазго, Шотландія",
+  "lots": "111 лотів",
+  "onSite": false
+ },
+ {
   "date": "10–11 груд.",
   "until": "2026-12-11",
   "house": "Brightwells",
   "title": "Будівельна і сільгосптехніка",
   "place": "Медлі, Англія",
-  "lots": "",
+  "lots": "495 лотів",
   "onSite": true,
   "auction": "bw-dec"
+ },
+ {
+  "date": "10 груд.",
+  "until": "2026-12-10",
+  "house": "Brightwells",
+  "title": "Вантажівки, тягачі, комерційний транспорт",
+  "place": "Медлі, Англія",
+  "lots": "41 лот",
+  "onSite": true,
+  "auction": "bw-cv-dec10"
+ },
+ {
+  "date": "10–11 груд.",
+  "until": "2026-12-11",
+  "house": "Wilsons Auctions",
+  "title": "Техніка міських рад: самоскиди, вантажівки",
+  "place": "Глазго, Шотландія",
+  "lots": "7 лотів",
+  "onSite": true,
+  "auction": "wilsons-glasgow-dec"
  },
  {
   "date": "11–12 груд.",
@@ -330,7 +402,7 @@ const CALENDAR_ALL: CalendarItem[] = [
   "house": "Euro Auctions",
   "title": "Будівельна техніка і вантажівки",
   "place": "Дромор, Північна Ірландія",
-  "lots": "",
+  "lots": "2 580 лотів",
   "onSite": true,
   "auction": "ea-dromore-dec"
  },
@@ -357,8 +429,17 @@ const CALENDAR_ALL: CalendarItem[] = [
   "date": "14 груд. – 14 січ.",
   "until": "2027-01-14",
   "house": "Cheffins",
-  "title": "Онлайн-аукціон сільгосптехніки",
-  "place": "Англія",
+  "title": "Розпродаж ферми PJ Lee & Sons: трактори John Deere, каток, техніка",
+  "place": "Кембриджшир, Англія",
+  "lots": "",
+  "onSite": false
+ },
+ {
+  "date": "16 груд. – 7 січ.",
+  "until": "2027-01-07",
+  "house": "Cheffins",
+  "title": "Розпродаж ферми: трактори Fendt, John Deere, Valtra, екскаватор Hitachi",
+  "place": "Сомерсет, Англія",
   "lots": "",
   "onSite": false
  },
@@ -422,6 +503,15 @@ const CALENDAR_ALL: CalendarItem[] = [
   "house": "Malcolm Harrison",
   "title": "Розпродаж парку будівельної компанії",
   "place": "Англія",
+  "lots": "",
+  "onSite": false
+ },
+ {
+  "date": "27–30 січ.",
+  "until": "2027-01-30",
+  "house": "Euro Auctions",
+  "title": "Найбільший аукціон спецтехніки Британії",
+  "place": "Лідс, Англія",
   "lots": "",
   "onSite": false
  },
@@ -5930,7 +6020,7 @@ const BASE_LOTS: AuctionLot[] = [
 export const NO_UKRAINE_EXPORT = new Set(['Ritchie Bros']);
 const BANNED_AUCTIONS = new Set(AUCTIONS.filter((a) => NO_UKRAINE_EXPORT.has(a.house)).map((a) => a.id));
 
-export const AUCTION_LOTS: AuctionLot[] = [...BASE_LOTS, ...VEHICLE_LOTS, ...WILSONS_LOTS, ...CHEFFINS_LOTS, ...BRIGHTWELLS_LOTS, ...EUROPE_LOTS, ...ZARAGOZA_LOTS, ...EA_DROMORE_LOTS, ...DEC_UK_LOTS]
+export const AUCTION_LOTS: AuctionLot[] = [...BASE_LOTS, ...VEHICLE_LOTS, ...WILSONS_LOTS, ...CHEFFINS_LOTS, ...BRIGHTWELLS_LOTS, ...EUROPE_LOTS, ...ZARAGOZA_LOTS, ...EA_DROMORE_LOTS, ...EA_MOUNTRATH_LOTS, ...DEC_UK_LOTS]
   .filter(keepPickup)
   .filter((l) => !BANNED_AUCTIONS.has(l.auction))
   .filter(lotOpen);

@@ -1,5 +1,5 @@
 {
-"updatedAt": "2026-12-01T09:50:59Z",
+"updatedAt": "2026-12-01T10:42:56Z",
 "prices": {
 "rb-nov:438": {
 "bid": 2300,
@@ -1025,169 +1025,345 @@
 "bid": 1000,
 "bids": 0
 },
-"rb-agri-dec:#15744133": {
-"bid": 23500,
-"bids": 27
+"ea-zaragoza-dec:#240091283": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16008365": {
-"bid": 2750,
-"bids": 4
+"ea-zaragoza-dec:#240091394": {
+"bid": 4900,
+"bids": 0
 },
-"rb-agri-dec:#15516105": {
-"bid": 50000,
-"bids": 1
+"ea-zaragoza-dec:#240092983": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16023418": {
-"bid": 27000,
-"bids": 3
+"ea-zaragoza-dec:#240092138": {
+"bid": 1100,
+"bids": 0
 },
-"rb-agri-dec:#15940535": {
-"bid": 25000,
-"bids": 6
+"ea-zaragoza-dec:#240092249": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#15940536": {
-"bid": 16000,
-"bids": 13
+"ea-zaragoza-dec:#240092345": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#15927210": {
-"bid": 35000,
-"bids": 25
+"ea-zaragoza-dec:#240094353": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16276448": {
+"ea-zaragoza-dec:#240092608": {
+"bid": 1000,
+"bids": 0
+},
+"ea-zaragoza-dec:#240092142": {
+"bid": 1000,
+"bids": 0
+},
+"ea-zaragoza-dec:#240094468": {
+"bid": 3600,
+"bids": 0
+},
+"ea-zaragoza-dec:#240092346": {
 "bid": 1200,
-"bids": 3
+"bids": 0
 },
-"rb-agri-dec:#16158125": {
-"bid": 43000,
-"bids": 24
+"ea-zaragoza-dec:#240092353": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16136908": {
-"bid": 23000,
-"bids": 31
+"ea-zaragoza-dec:#240092102": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16000652": {
-"bid": 8750,
-"bids": 9
+"ea-zaragoza-dec:#240090115": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16136907": {
-"bid": 26000,
-"bids": 29
+"ea-zaragoza-dec:#240090116": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16277132": {
-"bid": 8250,
-"bids": 5
+"ea-zaragoza-dec:#240092101": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#15879625": {
-"bid": 6000,
-"bids": 1
+"ea-zaragoza-dec:#240090117": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#15457761": {
-"bid": 55000,
-"bids": 8
+"ea-zaragoza-dec:#240090118": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#15457759": {
-"bid": 51000,
-"bids": 13
+"ea-zaragoza-dec:#240092252": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16023417": {
-"bid": 45000,
-"bids": 30
+"ea-zaragoza-dec:#240092565": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16023415": {
-"bid": 25000,
-"bids": 1
+"ea-zaragoza-dec:#240090192": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#15776020": {
-"bid": 11000,
-"bids": 26
+"ea-zaragoza-dec:#240090193": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#15776021": {
-"bid": 9250,
-"bids": 14
+"ea-zaragoza-dec:#240088337": {
+"bid": 1500,
+"bids": 0
 },
-"rb-agri-dec:#15827610": {
-"bid": 4000,
-"bids": 4
+"ea-zaragoza-dec:#240088339": {
+"bid": 1300,
+"bids": 0
 },
-"rb-agri-dec:#14905292": {
-"bid": 30000,
-"bids": 13
+"ea-zaragoza-dec:#240092263": {
+"bid": 3800,
+"bids": 0
 },
-"rb-agri-dec:#16277126": {
-"bid": 6500,
-"bids": 9
+"ea-zaragoza-dec:#240092343": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16023412": {
-"bid": 8250,
-"bids": 11
-},
-"rb-agri-dec:#15516104": {
-"bid": 30000,
-"bids": 22
-},
-"rb-agri-dec:#16121100": {
-"bid": 4000,
-"bids": 1
-},
-"rb-agri-dec:#16015982": {
-"bid": 230,
-"bids": 5
-},
-"rb-agri-dec:#16276449": {
+"ea-zaragoza-dec:#240093275": {
 "bid": 4500,
-"bids": 5
+"bids": 0
 },
-"rb-agri-dec:#16023413": {
-"bid": 7250,
-"bids": 3
+"ea-zaragoza-dec:#240092498": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16023411": {
-"bid": 8500,
-"bids": 10
+"ea-zaragoza-dec:#240092144": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16277127": {
-"bid": 8500,
-"bids": 7
+"ea-dromore-dec:#140510935": {
+"bid": 1300,
+"bids": 0
 },
-"rb-agri-dec:#16277131": {
+"ea-dromore-dec:#100374597": {
+"bid": 1100,
+"bids": 0
+},
+"ea-dromore-dec:#100366574": {
+"bid": 6500,
+"bids": 0
+},
+"ea-dromore-dec:#100372350": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100378888": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100380599": {
+"bid": 3500,
+"bids": 0
+},
+"ea-dromore-dec:#100380628": {
+"bid": 1100,
+"bids": 0
+},
+"ea-dromore-dec:#140516961": {
+"bid": 7000,
+"bids": 0
+},
+"ea-dromore-dec:#100371999": {
+"bid": 7000,
+"bids": 0
+},
+"ea-dromore-dec:#100372483": {
+"bid": 3300,
+"bids": 0
+},
+"ea-dromore-dec:#100374674": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100378885": {
+"bid": 3100,
+"bids": 0
+},
+"ea-dromore-dec:#100368275": {
+"bid": 3100,
+"bids": 0
+},
+"ea-dromore-dec:#100382540": {
+"bid": 2800,
+"bids": 0
+},
+"ea-dromore-dec:#100383725": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100374537": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100382051": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100383743": {
+"bid": 2000,
+"bids": 0
+},
+"ea-dromore-dec:#100383056": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100375025": {
+"bid": 1100,
+"bids": 0
+},
+"ea-dromore-dec:#100380456": {
+"bid": 2100,
+"bids": 0
+},
+"ea-dromore-dec:#100379781": {
+"bid": 550,
+"bids": 0
+},
+"ea-dromore-dec:#100382252": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100382255": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100383039": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100380576": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100381790": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100382494": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100381019": {
+"bid": 1100,
+"bids": 0
+},
+"ea-dromore-dec:#100380578": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100380579": {
 "bid": 8000,
-"bids": 2
+"bids": 0
 },
-"rb-agri-dec:#16121657": {
-"bid": 6000,
-"bids": 6
+"ea-dromore-dec:#100383647": {
+"bid": 1100,
+"bids": 0
 },
-"rb-agri-dec:#16102209": {
-"bid": 10500,
-"bids": 3
+"ea-dromore-dec:#100380700": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16023420": {
-"bid": 40000,
-"bids": 12
+"ea-dromore-dec:#100380458": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16023422": {
-"bid": 35000,
-"bids": 8
+"ea-dromore-dec:#100369652": {
+"bid": 4600,
+"bids": 0
 },
-"rb-agri-dec:#16023421": {
-"bid": 29000,
-"bids": 6
+"ea-dromore-dec:#100374584": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16008364": {
-"bid": 2500,
-"bids": 1
+"ea-dromore-dec:#100366068": {
+"bid": 3900,
+"bids": 0
 },
-"rb-agri-dec:#16023419": {
-"bid": 27000,
-"bids": 2
+"ea-dromore-dec:#100384446": {
+"bid": 3600,
+"bids": 0
 },
-"rb-agri-dec:#16023124": {
-"bid": 17500,
-"bids": 4
+"ea-dromore-dec:#100259816": {
+"bid": 1000,
+"bids": 0
 },
-"rb-agri-dec:#16023425": {
-"bid": 14000,
-"bids": 1
+"ea-dromore-dec:#100374586": {
+"bid": 800,
+"bids": 0
+},
+"ea-dromore-dec:#100374585": {
+"bid": 275,
+"bids": 0
+},
+"ea-dromore-dec:#100374580": {
+"bid": 800,
+"bids": 0
+},
+"ea-dromore-dec:#100381543": {
+"bid": 850,
+"bids": 0
+},
+"ea-dromore-dec:#100383856": {
+"bid": 500,
+"bids": 0
+},
+"ea-dromore-dec:#100381430": {
+"bid": 500,
+"bids": 0
+},
+"ea-dromore-dec:#100383854": {
+"bid": 1900,
+"bids": 0
+},
+"ea-dromore-dec:#100383480": {
+"bid": 4200,
+"bids": 0
+},
+"ea-dromore-dec:#100381541": {
+"bid": 2100,
+"bids": 0
+},
+"ea-dromore-dec:#100381542": {
+"bid": 650,
+"bids": 0
+},
+"ea-dromore-dec:#100383574": {
+"bid": 2000,
+"bids": 0
+},
+"ea-dromore-dec:#100382083": {
+"bid": 1500,
+"bids": 0
+},
+"ea-dromore-dec:#100381662": {
+"bid": 500,
+"bids": 0
+},
+"ea-dromore-dec:#100380607": {
+"bid": 2000,
+"bids": 0
+},
+"ea-dromore-dec:#100382260": {
+"bid": 500,
+"bids": 0
+},
+"ea-dromore-dec:#100383630": {
+"bid": 2000,
+"bids": 0
+},
+"ea-dromore-dec:#100382460": {
+"bid": 500,
+"bids": 0
 }
 }
 }

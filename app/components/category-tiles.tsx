@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Tractor, HardHat, Truck, Car } from 'lucide-react';
+import { ArrowUpRight, Tractor, HardHat, Truck, Car, Factory } from 'lucide-react';
 import { useLanguage } from '@/lib/language-context';
 import { CATALOG, CATEGORIES, type CategoryId } from '@/lib/catalog';
 import { KRAMP_COUNTS } from '@/lib/catalog-stats';
@@ -13,6 +13,7 @@ const ICONS: Record<CategoryId, React.ComponentType<{ className?: string }>> = {
   construction: HardHat,
   trucks: Truck,
   cars: Car,
+  industrial: Factory,
 };
 
 export default function CategoryTiles() {
@@ -23,7 +24,7 @@ export default function CategoryTiles() {
     <section className="bg-white pt-5 pb-2">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-lg md:text-2xl font-black text-slate-900 mb-3">{isUk ? 'Запчастини з цінами' : 'Priced parts'}</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
           {CATEGORIES.map((c) => {
             const Icon = ICONS[c.id];
             const n = CATALOG.filter((i) => i.category === c.id).length + (KRAMP_COUNTS[c.id] || 0);

@@ -128,7 +128,7 @@ export default function CatalogPage() {
           </div>
 
           {/* Категорії-плитки */}
-          <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="mt-6 grid grid-cols-2 lg:grid-cols-5 gap-3">
             {CATEGORIES.map((c) => {
               const on = cat === c.id;
               return (

@@ -13,7 +13,7 @@
 
 import type { Currency } from './pricing';
 
-export type CategoryId = 'agro' | 'construction' | 'trucks' | 'cars';
+export type CategoryId = 'agro' | 'construction' | 'trucks' | 'cars' | 'industrial';
 export type GroupId = 'filters' | 'engine' | 'hydraulics' | 'electrics' | 'chassis' | 'cab' | 'climate' | 'wear';
 export type PartType = 'original' | 'analog' | 'new' | 'used';
 
@@ -22,6 +22,7 @@ export const CATEGORIES: { id: CategoryId; uk: string; en: string; hintUk: strin
   { id: 'construction', uk: 'Спецтехніка', en: 'Construction', hintUk: 'JCB, CAT, Komatsu, Hyundai, Volvo CE', hintEn: 'JCB, CAT, Komatsu, Hyundai, Volvo CE', image: '/parts/JCB-PArker.jpg' },
   { id: 'trucks', uk: 'Вантажівки', en: 'Trucks', hintUk: 'DAF, MAN, Scania, Volvo, Mercedes', hintEn: 'DAF, MAN, Scania, Volvo, Mercedes', image: '/parts/Fleetguard.jpeg' },
   { id: 'cars', uk: 'Легкові авто', en: 'Cars', hintUk: 'Підбір за VIN: ТО, ходова, оптика', hintEn: 'VIN lookup: service, suspension, lights', image: '/parts/suspension.webp' },
+  { id: 'industrial', uk: 'Промисловість · Pall', en: 'Industrial · Pall', hintUk: 'Гідравліка, мастила, вода: Athalon, Supralon, Ultipor', hintEn: 'Hydraulics, lube, water: Athalon, Supralon, Ultipor', image: '/illustrations/hydraulic-filter.svg' },
 ];
 
 export const GROUPS: { id: GroupId; uk: string; en: string }[] = [
@@ -260,16 +261,23 @@ export const CATALOG: CatalogItem[] = [
 
 export const FEATURED = CATALOG.filter((i) => i.featured);
 
-// Повний каталог: вибрані позиції вище + знімок цін Kramp (public/data/catalog-kramp.json).
-// Файл великий, тому вантажимо його тільки на сторінці каталогу.
+// Повний каталог: вибрані позиції вище + знімки цін Kramp і Pall (public/data/*.json).
+// Pall: список прайсових цін shop.pall.com (USD, без VAT) на 01.12.2026; фото Pall не використовуємо —
+// умови сайту Pall забороняють комерційне використання їхніх зображень без письмового дозволу.
+// Файли великі, тому вантажимо їх тільки на сторінці каталогу.
+export const EXTRA_CATALOG_FILES = ['/data/catalog-kramp.json', '/data/catalog-pall.json'];
 let fullPromise: Promise<CatalogItem[]> | null = null;
 export function loadFullCatalog(): Promise<CatalogItem[]> {
   if (!fullPromise) {
-    fullPromise = fetch('/data/catalog-kramp.json')
-      .then((r) => (r.ok ? r.json() : []))
-      .then((extra: CatalogItem[]) => {
+    const one = (url: string): Promise<CatalogItem[]> =>
+      fetch(url)
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []);
+    fullPromise = Promise.all(EXTRA_CATALOG_FILES.map(one))
+      .then((lists) => {
         const ids = new Set(CATALOG.map((i) => i.id));
-        return [...CATALOG, ...extra.filter((i) => !ids.has(i.id))];
+        const extra = lists.flat().filter((i) => !ids.has(i.id));
+        return [...CATALOG, ...extra];
       })
       .catch(() => CATALOG);
   }

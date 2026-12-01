@@ -7,11 +7,13 @@ let cache: CatalogItem[] | null = null;
 
 export function allParts(): CatalogItem[] {
   if (cache) return cache;
-  let extra: CatalogItem[] = [];
-  try {
-    extra = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data/catalog-kramp.json'), 'utf8'));
-  } catch {
-    extra = [];
+  const extra: CatalogItem[] = [];
+  for (const f of ['public/data/catalog-kramp.json', 'public/data/catalog-pall.json']) {
+    try {
+      extra.push(...JSON.parse(fs.readFileSync(path.join(process.cwd(), f), 'utf8')));
+    } catch {
+      // файл відсутній — пропускаємо
+    }
   }
   const seen = new Set<string>();
   const out: CatalogItem[] = [];

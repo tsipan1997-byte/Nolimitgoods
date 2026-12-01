@@ -86,8 +86,10 @@ async function main() {
 
   const { auctions, lots } = readSiteData();
   const now = Date.now();
+  // Ritchie Bros вимкнено: їхні умови забороняють експорт в Україну (NO_UKRAINE_EXPORT у lib/auction-lots.ts).
+  const RB_DISABLED = true;
   const targets = auctions
-    .filter((a) => a.house === 'Ritchie Bros' && /heavy-equipment-auctions\/([^/?#]+)/.test(a.url))
+    .filter((a) => !RB_DISABLED && a.house === 'Ritchie Bros' && /heavy-equipment-auctions\/([^/?#]+)/.test(a.url))
     .map((a) => ({ id: a.id, slug: a.url.match(/heavy-equipment-auctions\/([^/?#]+)/)[1] }))
     .filter((a) => lots.some((l) => l.auction === a.id && l.endsAt > now - 3600e3));
   // Brightwells: ставки віддає їхній відкритий API, браузер не потрібен
@@ -110,7 +112,7 @@ async function main() {
     } catch (e) { log(t.id, 'brightwells ERROR', e.message); }
   }
 
-  if (!targets.length) log('no active Ritchie Bros auctions');
+  if (!targets.length) log('Ritchie Bros disabled (export ban to Ukraine) — skipped');
 
   const browser = !targets.length ? null : await chromium.launch({
     channel: 'chrome', // справжній Chrome, встановлений на комп'ютері

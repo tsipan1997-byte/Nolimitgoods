@@ -1193,10 +1193,10 @@ export default function BrandsCatalog({
                   ))}
                 </div>
                 <Link
-                  href="/catalog?cat=industrial"
+                  href="/pall"
                   className="block text-center px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors"
                 >
-                  {isUk ? 'Каталог Pall з цінами →' : 'Pall catalog with prices →'}
+                  {isUk ? 'Каталог Pall за напрямами →' : 'Pall catalog by industry →'}
                 </Link>
               </div>
             </div>

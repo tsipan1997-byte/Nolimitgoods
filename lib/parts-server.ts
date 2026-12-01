@@ -38,3 +38,11 @@ export function relatedParts(item: CatalogItem, n = 8): CatalogItem[] {
   const b = all.filter((i) => i.brand !== item.brand && i.group === item.group && i.category === item.category);
   return [...a, ...b].slice(0, n);
 }
+
+// Позиції Pall певних лінійок (для сторінок /pall/...): спочатку за порядком лінійок, далі дешевші
+export function pallItems(series: string[]): CatalogItem[] {
+  const order = new Map(series.map((s, i) => [s, i]));
+  return allParts()
+    .filter((i) => i.brand === 'Pall' && i.series && order.has(i.series))
+    .sort((a, b) => (order.get(a.series!)! - order.get(b.series!)!) || a.supplierPrice - b.supplierPrice);
+}

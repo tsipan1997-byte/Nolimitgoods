@@ -22,7 +22,7 @@ export const CATEGORIES: { id: CategoryId; uk: string; en: string; hintUk: strin
   { id: 'construction', uk: 'Спецтехніка', en: 'Construction', hintUk: 'JCB, CAT, Komatsu, Hyundai, Volvo CE', hintEn: 'JCB, CAT, Komatsu, Hyundai, Volvo CE', image: '/parts/JCB-PArker.jpg' },
   { id: 'trucks', uk: 'Вантажівки', en: 'Trucks', hintUk: 'DAF, MAN, Scania, Volvo, Mercedes', hintEn: 'DAF, MAN, Scania, Volvo, Mercedes', image: '/parts/Fleetguard.jpeg' },
   { id: 'cars', uk: 'Легкові авто', en: 'Cars', hintUk: 'Підбір за VIN: ТО, ходова, оптика', hintEn: 'VIN lookup: service, suspension, lights', image: '/parts/suspension.webp' },
-  { id: 'industrial', uk: 'Промисловість · Pall', en: 'Industrial · Pall', hintUk: 'Гідравліка, мастила, вода: Athalon, Supralon, Ultipor', hintEn: 'Hydraulics, lube, water: Athalon, Supralon, Ultipor', image: '/illustrations/hydraulic-filter.svg' },
+  { id: 'industrial', uk: 'Pall · фільтрація', en: 'Pall · filtration', hintUk: 'Енергетика, нафта й газ, хімія, харчова, промисловість', hintEn: 'Power, oil & gas, chemicals, food, industry', image: '/illustrations/hydraulic-filter.svg' },
 ];
 
 export const GROUPS: { id: GroupId; uk: string; en: string }[] = [
@@ -65,6 +65,7 @@ export interface CatalogItem {
   featured?: boolean;
   sourceUrl?: string;
   checkedAt?: string;
+  series?: string; // лінійка виробника (Pall: Supralon, Athalon, Profile…)
 }
 
 const D = '2026-11-16';

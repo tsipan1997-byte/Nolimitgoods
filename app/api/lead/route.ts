@@ -3,6 +3,7 @@ export const maxDuration = 30;
 
 import { NextResponse } from 'next/server';
 import { sendMetaEvent } from '@/lib/meta-capi';
+import { leadChatIds } from '@/lib/lead-recipients';
 
 // ============================================================================
 // ПРИЙОМ ЗАЯВОК RFQ
@@ -130,46 +131,49 @@ export async function POST(request: Request) {
       (photos.length ? `\n📷 <b>Фото:</b> ${photos.length} шт. (нижче)\n` : '') +
       (source || page ? `\n🔎 <i>${esc([source, page].filter(Boolean).join(' | '))}</i>` : '');
 
-    const hasTelegram = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
-    const chatId = process.env.TELEGRAM_CHAT_ID as string;
+    const chatIds = leadChatIds();
+    const hasTelegram = Boolean(process.env.TELEGRAM_BOT_TOKEN && chatIds.length);
     let telegramOk = false;
 
     if (hasTelegram) {
-      telegramOk = await tg(
-        'sendMessage',
-        JSON.stringify({
-          chat_id: chatId,
-          text,
-          parse_mode: 'HTML',
-          disable_web_page_preview: true,
-          reply_markup: contactButtons(contact),
-        }),
-        true
-      );
-
-      // Якщо HTML з якоїсь причини не пройшов — шлемо простим текстом, аби заявка точно дійшла
-      if (!telegramOk) {
-        telegramOk = await tg(
+      for (const chatId of chatIds) {
+        let ok = await tg(
           'sendMessage',
-          JSON.stringify({ chat_id: chatId, text: text.replace(/<[^>]+>/g, '') }),
+          JSON.stringify({
+            chat_id: chatId,
+            text,
+            parse_mode: 'HTML',
+            disable_web_page_preview: true,
+            reply_markup: contactButtons(contact),
+          }),
           true
         );
-      }
 
-      // Фото окремими повідомленнями з підписом номера запиту
-      for (let i = 0; i < photos.length; i++) {
-        const fd = new FormData();
-        fd.append('chat_id', chatId);
-        fd.append('caption', `📷 ${leadId} — фото ${i + 1}/${photos.length}`);
-        fd.append('photo', photos[i], photos[i].name || `photo-${i + 1}.jpg`);
-        const ok = await tg('sendPhoto', fd, false);
+        // Якщо HTML з якоїсь причини не пройшов — шлемо простим текстом, аби заявка точно дійшла
         if (!ok) {
-          // Деякі формати Telegram не приймає як фото — тоді файлом
-          const fd2 = new FormData();
-          fd2.append('chat_id', chatId);
-          fd2.append('caption', `📎 ${leadId} — файл ${i + 1}/${photos.length}`);
-          fd2.append('document', photos[i], photos[i].name || `file-${i + 1}.jpg`);
-          await tg('sendDocument', fd2, false);
+          ok = await tg(
+            'sendMessage',
+            JSON.stringify({ chat_id: chatId, text: text.replace(/<[^>]+>/g, '') }),
+            true
+          );
+        }
+        if (ok) telegramOk = true;
+
+        // Фото окремими повідомленнями з підписом номера запиту
+        for (let i = 0; i < photos.length; i++) {
+          const fd = new FormData();
+          fd.append('chat_id', chatId);
+          fd.append('caption', `📷 ${leadId} — фото ${i + 1}/${photos.length}`);
+          fd.append('photo', photos[i], photos[i].name || `photo-${i + 1}.jpg`);
+          const sent = await tg('sendPhoto', fd, false);
+          if (!sent) {
+            // Деякі формати Telegram не приймає як фото — тоді файлом
+            const fd2 = new FormData();
+            fd2.append('chat_id', chatId);
+            fd2.append('caption', `📎 ${leadId} — файл ${i + 1}/${photos.length}`);
+            fd2.append('document', photos[i], photos[i].name || `file-${i + 1}.jpg`);
+            await tg('sendDocument', fd2, false);
+          }
         }
       }
     }

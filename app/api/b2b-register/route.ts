@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
+import { leadChatIds } from '@/lib/lead-recipients';
 
 export async function POST(request: Request) {
   try {
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
     }
 
     const tgToken = process.env.TELEGRAM_BOT_TOKEN;
-    const tgChatId = process.env.TELEGRAM_CHAT_ID;
+    const tgChatIds = leadChatIds();
     const googleSheetUrl =
       process.env.GOOGLE_SHEET_URL ||
       process.env.GOOGLE_SHEETS_WEBHOOK_URL ||
@@ -63,7 +64,7 @@ export async function POST(request: Request) {
     }
 
     // 2. Сповіщення в Telegram
-    if (tgToken && tgChatId) {
+    if (tgToken && tgChatIds.length) {
       const tgMsg =
         `🏢 <b>НОВА РЕЄСТРАЦІЯ B2B-КЛІЄНТА (0% VAT)</b>\n` +
         `━━━━━━━━━━━━━━━━━━━━━━━━\n` +
@@ -77,6 +78,7 @@ export async function POST(request: Request) {
         `━━━━━━━━━━━━━━━━━━━━━━━━\n` +
         `🕒 <i>Час (UK Hub): ${dateNow}</i>`;
 
+      for (const tgChatId of tgChatIds) {
       try {
         await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
           method: 'POST',
@@ -89,6 +91,7 @@ export async function POST(request: Request) {
         });
       } catch (err) {
         console.error('Telegram B2B notify error:', err);
+      }
       }
     }
 

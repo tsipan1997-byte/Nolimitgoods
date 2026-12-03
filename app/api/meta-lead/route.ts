@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 15;
 
 import { NextResponse } from 'next/server';
+import { leadChatIds } from '@/lib/lead-recipients';
 
 // ============================================================================
 // ЗАЯВКИ З ЛІД-ФОРМ META → TELEGRAM
@@ -41,8 +42,8 @@ export async function POST(request: Request) {
   if (!rows.length) return NextResponse.json({ error: 'no_leads' }, { status: 400 });
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) return NextResponse.json({ error: 'telegram_not_configured' }, { status: 500 });
+  const chatIds = leadChatIds();
+  if (!token || !chatIds.length) return NextResponse.json({ error: 'telegram_not_configured' }, { status: 500 });
 
   let sent = 0;
   for (const row of rows) {
@@ -78,6 +79,8 @@ export async function POST(request: Request) {
       get('created_time') ? `<i>${esc(get('created_time'))}</i>` : '',
     ].filter((l) => l !== '');
 
+    let delivered = false;
+    for (const chatId of chatIds) {
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -89,8 +92,10 @@ export async function POST(request: Request) {
         reply_markup: { inline_keyboard: [[{ text: '💬 WhatsApp', url: `https://wa.me/${digits}` }]] },
       }),
     });
-    if (res.ok) sent++;
+    if (res.ok) delivered = true;
     else console.error('meta-lead telegram error', await res.text());
+    }
+    if (delivered) sent++;
   }
 
   return NextResponse.json({ ok: true, sent });

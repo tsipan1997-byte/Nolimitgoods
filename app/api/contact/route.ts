@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
+import { leadChatIds } from '@/lib/lead-recipients';
 
 export async function POST(request: NextRequest) {
   try {
@@ -12,11 +13,11 @@ export async function POST(request: NextRequest) {
     }
 
     const token = process.env.TELEGRAM_BOT_TOKEN;
-    const chatId = process.env.TELEGRAM_CHAT_ID;
+    const chatIds = leadChatIds();
     const sheetUrl = process.env.GOOGLE_SHEET_URL;
 
     // 1. Надсилання до Telegram (звичайний текст без Markdown, щоб не було збоїв через спецсимволи)
-    if (token && chatId) {
+    if (token && chatIds.length) {
       const text = `📬 Нове повідомлення з сайту\n\n` +
         `👤 Імʼя: ${name}\n` +
         `📧 Email: ${email}\n` +
@@ -42,6 +43,7 @@ export async function POST(request: NextRequest) {
         inlineKeyboard.push(buttonsRow);
       }
 
+      for (const chatId of chatIds) {
       const tgRes = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -55,6 +57,7 @@ export async function POST(request: NextRequest) {
       if (!tgRes.ok) {
         const errDetails = await tgRes.text();
         console.error('Telegram API error:', errDetails);
+      }
       }
     }
 

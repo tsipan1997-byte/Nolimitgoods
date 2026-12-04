@@ -1,5 +1,5 @@
 {
-"updatedAt": "2026-12-04T09:37:34Z",
+"updatedAt": "2026-12-04T17:51:45Z",
 "prices": {
 "rb-nov:438": {
 "bid": 2300,
@@ -1182,7 +1182,7 @@
 "bids": 0
 },
 "ea-dromore-dec:#100374674": {
-"bid": 2600,
+"bid": 3200,
 "bids": 0
 },
 "ea-dromore-dec:#100378885": {
@@ -1214,7 +1214,7 @@
 "bids": 0
 },
 "ea-dromore-dec:#100383056": {
-"bid": 1100,
+"bid": 1200,
 "bids": 0
 },
 "ea-dromore-dec:#100375025": {
@@ -1222,7 +1222,7 @@
 "bids": 0
 },
 "ea-dromore-dec:#100380456": {
-"bid": 2600,
+"bid": 2900,
 "bids": 0
 },
 "ea-dromore-dec:#100379781": {
@@ -1426,7 +1426,7 @@
 "bids": 0
 },
 "ea-dromore-dec:#100382305": {
-"bid": 2800,
+"bid": 6000,
 "bids": 0
 },
 "ea-dromore-dec:#100381505": {
@@ -1450,7 +1450,7 @@
 "bids": 0
 },
 "ea-mountrath-dec:#650007711": {
-"bid": 3800,
+"bid": 3900,
 "bids": 0
 },
 "ea-mountrath-dec:#100382311": {
@@ -1538,7 +1538,7 @@
 "bids": 0
 },
 "ea-mountrath-dec:#650007114": {
-"bid": 3800,
+"bid": 4300,
 "bids": 0
 },
 "ea-mountrath-dec:#100382304": {
@@ -1546,11 +1546,23 @@
 "bids": 0
 },
 "ea-mountrath-dec:#100382310": {
-"bid": 1000,
+"bid": 1300,
 "bids": 0
 },
 "ea-mountrath-dec:#650007851": {
 "bid": 2500,
+"bids": 0
+},
+"ea-zaragoza-dec:#240092757": {
+"bid": 2800,
+"bids": 0
+},
+"ea-dromore-dec:#100383628": {
+"bid": 1000,
+"bids": 0
+},
+"ea-dromore-dec:#100382097": {
+"bid": 2000,
 "bids": 0
 }
 }
